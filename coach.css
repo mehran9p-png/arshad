@@ -1,0 +1,51 @@
+.coachNav{margin:16px 0;gap:8px}
+.coachNav button{flex:1 1 135px;min-width:0;white-space:normal}
+.coachNav .active,.whyBox [aria-pressed=true]{background:#08695f;color:white}
+.coachLead{background:linear-gradient(120deg,#063a44,#096459);padding:clamp(18px,3vw,32px);color:white;border-radius:var(--rad)}
+.coachLead small,.coachLead p{color:#d3f4ed}
+.coachLead h2{margin:8px 0}
+.coachGrid{margin-block:18px;align-items:start}
+.whyBox{padding:14px;border-radius:15px;background:var(--soft);display:grid;gap:9px}
+.whyBox .chip{font-size:13px;white-space:normal}
+.coachAction,.coachLine p,.forecast p{line-height:1.95;font-size:14px;color:var(--muted)}
+.coachAction button{margin-inline-start:5px}
+.coachLine,.forecast,.readiness{background:var(--soft);padding:12px 16px;border-radius:14px;overflow-wrap:anywhere}
+.coachLine{background:var(--bg)}
+.nextStep{border-inline-start:4px solid var(--c);margin-block:8px}
+.nextStep h3{margin-block:3px}
+.nextStep .flex{margin-top:9px}
+.legend::before{content:"";display:inline-block;background:var(--c);width:10px;height:10px;border-radius:50%;margin-inline-end:7px}
+.weekBar{display:flex;border-radius:12px;height:9px;background:var(--line);overflow:hidden;margin-block:7px}
+.week small{display:block}
+.heatGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))}
+button.heat{display:flex;flex-flow:column;align-items:stretch;text-align:start;border-radius:16px;padding:16px;gap:5px;background:var(--bg);border:1px solid var(--line);font-size:14px;--tone:var(--muted)}
+.heat strong{font-size:16px;flex:1}
+.heat .bar{margin-block:6px;--c:var(--tone)}
+.heat.low{--tone:#d66061}
+.heat.mid{--tone:#c98a21}
+.heat.high{--tone:#0fa183}
+.heat:not(.neutral){background:color-mix(in srgb,var(--tone) 10%,var(--card));border-color:color-mix(in srgb,var(--tone) 34%,var(--line))}
+button.heat:hover{border-color:var(--accent)}
+.readiness{font-weight:600;font-size:14px}
+.coachInfo p{margin-block:10px}
+.timeTable .row{gap:8px}
+.timeTable .row+.row{border-top:1px solid var(--line);padding-top:12px}
+.timingLinks{display:flex;flex-wrap:wrap;gap:6px}
+.coachGrid>*,.coachNav,.heatGrid,.whyBox,.subjectMap,.coachLine,.timeTable{min-width:0}
+.coachGrid summary{overflow-wrap:anywhere}
+@media(max-width:690px){.coachGrid.grid{grid-template-columns:minmax(0,1fr)}.coachGrid,.coachNav{gap:10px}.coachNav .chip{font-size:13px;flex-basis:118px}.whyBox{padding:10px}.whyBox .chip{padding:6px 10px}.coachLine{padding:12px}.panels>div:has(#dailyCard){max-height:none}}
+@media screen and (prefers-reduced-motion:no-preference){.heat,.nextStep,.weekBar{animation:cardIn .23s var(--glide)}}
+
+#releaseNotice{margin-block:12px}
+#offlineInfo{font-size:13px;color:var(--muted);padding-bottom:100px;text-align:center;overflow-wrap:anywhere}
+#offlineInfo:empty,body[data-page=test] #releaseNotice,body[data-page=test] #offlineInfo{display:none}
+@media print{#offlineInfo,#releaseNotice{display:none}}
+
+.focusAction{margin-top:12px;border:1px solid var(--line);background:var(--card);border-inline-start:4px solid var(--accent)}
+.focusAction .coachAction{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:690px){
+ .coachNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .coachNav button.chip{font-size:12px;line-height:1.6;padding:5px}
+ .coachLead h2{font-size:17px}
+ .coachLead p{font-size:13px}
+}

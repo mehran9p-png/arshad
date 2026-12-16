@@ -1,0 +1,11 @@
+{
+ "id":"./","name":"ارشد","short_name":"ارشد","lang":"fa","dir":"rtl",
+ "description":"مطالعه، تمرین و تحلیل آزمون‌های ارشد مدیریت مالی",
+ "start_url":"./index.html","scope":"./","display":"standalone",
+ "theme_color":"#6041d8","background_color":"#f6f7fc",
+ "icons":[
+  {"src":"icons/192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"icons/512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+  {"src":"icons/maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}

@@ -1,0 +1,69 @@
+Taraz coach release vs preceding visual release
+PASS 322 immutable files compared byte for byte including all pages, artwork, CSV exports, JS data and data directory.
+PASS 1720/1720 identical question records. Key SHA256 ebdc9812ec804bb6d3fca3154811c137c6eef60d061f1bc1d23648351481ab92
+PASS 338 offline hashes validated
+PASS unchanged legacy test source files
+New tests run with node tests/coach.cjs, python tests/coach_ui.py, python tests/offline.py
+PASS 20 wrong, top cause 10/20, topic 14/20, weekly counts, repeats, legacy unknown and retry
+PASS 49 neutral topics, coverage 5/N, accuracy 2/5, 12 days, priorities 91.43 vs 63, quotas 6/4, readiness and forecast guards
+PASS 60s average, >2x 190s, fast correct 4, slow wrong 1, timeout tail 2, old records and deadline cap
+PASS file protocol guard in JS VM without service worker access
+PASS old v2 answers, both note types, cards, SRS, days, settings, flags, old results, active exam, additive merge
+
+PASS cold start and skips, one-touch practice and exam reasons, two tabs, timer across reload and tab close, optional v2 fields, reset and reimport
+PASS six routes, 340/390/1440, light and dark, reduced motion, 49 topics, no overflow or page errors
+
+PASS install f98d01194801 338 assets 45269516 bytes 1312 ms local Chromium
+PASS offline reload, unseen page, practice and cause, timed test, recovery, result and tools iframe
+PASS version notification, no silent change on reload, explicit switch and identical localStorage
+BLOCKED file:// navigation by managed Chromium (ERR_BLOCKED_BY_ADMINISTRATOR)
+PASS browser without service worker
+
+Existing tests. The comparisons with earlier archives refer to historical changes before this visual baseline.
+
+> node tests/core.cjs
+PASS actual player labels, highlighted options, original key digest and 8600 score cases for 1720 questions
+PASS bidirectional مساله / مسئله and امار, all 220 math questions
+PASS search, intervals, clock, goal allocation, all-year grading, backup validation and v1 migration
+PASS financial calculators, zero-coupon duration/convexity, IRR domain, scenario weights
+
+> python tests/images.py
+PASS all image files decoded, PDF signatures, page references, crop bounds and year/subject groups: 88 {'.webp': 272, '.pdf': 10, '.jpg': 2}
+
+> python -B tests/revision.py
+PASS raw keyOption SHA256 57d61fde7ef970a54d20ba95449ae94f532e883983da239463082743e673cc55 held 0
+PASS solution floors A90 B65 C40, topics and CSV, 49 lessons, 147 cards, 825452 art bytes
+PASS 530 arithmetic and symbolic probes against recorded run. Not a proof of full solution correctness.
+
+> python tests/compare.py
+PASS unique key-summary columns, 716C, 0 pending keys, 27 notes match remaining.csv
+
+> python tests/compare.py ../../preview/polish/Taraz.zip
+PASS unique key-summary columns, 716C, 0 pending keys, 27 notes match remaining.csv
+PASS previous release SHA256 f8a66d3ec4fe04ecd9590ca0042f15aaa20dcf9c185ea5f06adbd0b921368c61
+PASS 1720/1720 ID, number, booklet, crop and option identical. Only 3 solution and 160 keyCode fields changed. All referenced page files byte-identical.
+
+> python -B tests/revision.py ../../preview/Taraz.zip
+PASS direct byte comparison with previous ZIP, stable IDs, old lessons, 27 replacements and short A coverage
+PASS raw keyOption SHA256 57d61fde7ef970a54d20ba95449ae94f532e883983da239463082743e673cc55 held 0
+PASS solution floors A90 B65 C40, topics and CSV, 49 lessons, 147 cards, 825452 art bytes
+PASS 530 arithmetic and symbolic probes against recorded run. Not a proof of full solution correctness.
+
+> python scripts/verify_original.py ../../received/0f1e4655d5b44a3998a8cf5d108ff736.zip
+PASS input: total, solved, empty, English unassigned, topics, singletons, held: 1720 355 1365 150 901 584 1288
+PASS unchanged keys, lesson data, question and referenced key files. Prior solutions edited: 30 crop ranges adjusted: 48
+
+> python -u tests/fixes.py
+PASS incomplete intro reload and explicit skip, امار 220/220 math items, آأإئؤ, −۳۳٫۳۳٪
+PASS two real tabs, answer and note then theme, active exam and response preserved with storage listener detached on stale tab
+PASS exact dispute filter, 27/27 hidden before reveal, matching text in 27/27 solutions and 27/27 graded exam reviews
+PASS v2 legacy backup with exam, duplicate IDs and invalid end rejected, cancel/confirm history deletion and progress reset
+PASS malformed and partial data archived byte-for-byte, warnings, valid answers salvaged, failed archive blocks overwrite
+PASS legacy late-hour due today, midnight for new flashcard and next 5-day interval, no browser errors
+PASS real v2 export from preceding release imported in new context including answers, notes, history, active exam, flags, timer and position
+
+> python -u tests/browser.py
+PASS routes, localStorage recovery, backup download, corrupt/incomplete/legacy/current imports, notes, Anki, search and review
+PASS annual and custom exams, flags, clearing, persisted deadline, grading, timeout, print DOM and tool settings
+PASS Chromium 156.0.8078.79 RTL, desktop 1366 and mobile 390/340, dark mode, goal, formulas, English, crops, zoom, no page errors
+PASS onboarding, skip, focus, dashboard, units, question links, plan vs CSV, keyboard, themes, three digit sets, three widths

@@ -45,6 +45,9 @@ function unit(id){
  if(!/^\d+$/.test(id)||!lessonNames[+id])return book();
  const t=lessonNames[id],a=Lessons[t],qs=Q.filter(q=>q.topic===t),q=qs[0];
  u.last=[q.s,q.b];u.unit=+id;u.resume=null;save();
+ if(Object.hasOwn(StudyGuides,q.lessonId))return financeLesson(t,qs,StudyGuides[q.lessonId],StudyBooks[q.s]);
+ if(q.s===6 && Object.hasOwn(RiskGuides,t))return financeLesson(t,qs,RiskGuides[t]);
+ if(q.s===5 && Object.hasOwn(FinanceGuides,t))return financeLesson(t,qs,FinanceGuides[t]);
  return head(t,S[q.s]+' · '+fa(qs.length)+' سؤال',link('فصل و یادداشت‌ها',`go('lesson',${q.s},${q.b})`))+
  `<section class="split" style="--c:${colors[q.s]}"><article class="card pad stack unitBody"><div class="row">${picture(q.s)}${btn('تمرین این مبحث',`openTopic('${q.id}')`)}</div>
  <h2>مفهوم</h2><p>${a.core}</p><h3>قاعدهٔ حل</h3><p>${formatSolution(a.rule)}</p>
@@ -136,4 +139,54 @@ function startExperience(){
   if(card)card.open=!card.open;
   else if(page==='flash'){if(flipped)rate(dx>0?2:0);else{flipped=true;render()}}
  },{passive:true});
+}
+
+function financeLesson(t,qs,d,books=null){
+ const q=qs[0],titles=['این مبحث چه می‌گوید','مفاهیم اصلی','فرمول‌ها و روابط','مثال حل‌شده','دام‌های کنکوری','جملات کلیدی','خودت را بسنج','برای مطالعهٔ بیشتر'];
+ const risk=q.s===6,study=!!books;
+ let chartIndex=0;
+ const tables=study?linesOfTables(d[5]):[];
+ function linesOfTables(lines){
+  const blocks=[];
+  lines.forEach((value,index)=>{
+   if(!value.startsWith(':'))return;
+   if(!lines[index-1]?.startsWith(':')||value.startsWith('::'))blocks.push([]);
+   blocks[blocks.length-1].push(value.replace(/^:+/,'').split('|'));
+  });
+  return blocks;
+ }
+
+ const parts=Array(8).fill(''),[i,title,alt,caption,chapter,lines]=d;
+ let k=0,j=0;
+ const paragraph=s=>'<p>'+esc(s)+'</p>';
+ const jump=n=>"document.getElementById('guide"+n+"').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})";
+ parts[0]=paragraph('از این مبحث '+fa(qs.length)+' سؤال در بانک '+ (study?S[q.s]:risk?'مدیریت سرمایه‌گذاری و ریسک':'مدیریت مالی')+' دارید.');
+ for(const line of lines){
+  const [a,b]=line.slice(1).split('|');
+  switch(line[0]){
+   case '>':parts[k]+='<p class="sample" dir="ltr">'+esc(line.slice(1))+'</p>';break;
+   case ':':if(k!==2||line.startsWith('::')){
+    const rows=tables[chartIndex++];
+    k=2;
+    parts[k]+='<div class="relation compareBox"><table><thead><tr>'+rows[0].map(cell=>'<th scope="col">'+esc(cell)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(row=>'<tr>'+row.map((cell,n)=>n?'<td dir="auto">'+esc(cell)+'</td>':'<th scope="row" dir="auto">'+esc(cell)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';
+   }break;
+   case '~':parts[k]+='<div class="relation"><div dir="ltr">'+esc(a)+'<br>'+esc(b)+'</div></div>';break;
+   case '#':k=1;parts[k]+='<h3>'+esc(a)+'</h3>';break;
+   case '=':k=2;parts[k]+='<div class="relation"><div dir="ltr">'+esc(a).replaceAll('  •  ','<br>').replaceAll('ᵈ','<sub>d</sub>').replaceAll('ᵖ','<sub>p</sub>').replaceAll('ᵉ','<sub>e</sub>').replaceAll('ᴸ','<sub>L</sub>').replaceAll('ᵁ','<sub>U</sub>')+'</div>'+paragraph(line.slice(line.lastIndexOf('|')+1))+'</div>';break;
+   case '+':k=3;parts[k]+='<h3>'+fa(++j)+' ・ '+esc(a)+'</h3>';break;
+   case '!':k=4;parts[k]+='<div class="snare">'+link('آزمون '+fa(byId[a].y)+'، سؤال '+fa(byId[a].n),"go('practice','"+a+"')")+paragraph(b)+'</div>';break;
+   case '*':k=5;parts[k]+=paragraph(a);break;
+   case '?':k=6;parts[k]+='<details class="'+(study?'selfCheck':'recall')+'"><summary'+(study?' dir="auto"':'')+'>'+esc(a)+'</summary>'+paragraph(b)+'</details>';break;
+   default:parts[k]+=paragraph(line);
+  }
+ }
+ parts[0]+='<figure><img width="'+(study||risk?600:1200)+'" height="'+(study||risk?420:660)+'" src="figures/'+(study?'study-'+i+'.svg':risk?'risk-'+i+'.svg':'finance-'+i+'.webp')+'" alt="'+esc(alt)+'"><figcaption>'+esc(caption)+'</figcaption></figure>';
+ parts[6]+=btn('تمرین '+fa(qs.length)+' سؤال همین مبحث '+ic('arrow'),"openTopic('"+q.id+"')");
+ parts[7]=paragraph('در منابع زیر، فصل‌های مربوط به «'+chapter+'» را دنبال کنید. عنوان و شمارهٔ فصل ممکن است در چاپ‌های مختلف فرق کند.')+(study?'<ul>'+books.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':risk?'<ul><li>مروری جامع بر مدیریت سرمایه‌گذاری و ریسک، گرجی‌آرا و حسینی</li><li>مدیریت سرمایه‌گذاری، جونز، ترجمهٔ تهرانی</li><li>مبانی مهندسی مالی و مدیریت ریسک، راعی و سعیدی</li><li>مدیریت سرمایه‌گذاری پیشرفته، راعی و پویان‌فر</li></ul>':'<ul><li>مدیریت مالی، رضا تهرانی</li><li>آموزش گام‌به‌گام مدیریت مالی، رضا مناجاتی</li><li>مدیریت مالی نوین، ترجمهٔ جهانخانی و شوری</li></ul>');
+ const past='<details class="oldDeck"><summary>کارت‌های مرور قبلی</summary>'+Lessons[t].cards.map(([front,back])=>'<details class="recall"><summary>'+esc(front)+'</summary>'+paragraph(back)+'</details>').join('')+'</details>';
+ const toc=titles.map((v,n)=>ch(fa(n+1)+'  '+v,jump(n),'guideLink')).join('');
+ return head(t,S[q.s]+' · جزوهٔ کنکور · '+fa(qs.length)+' سؤال',link('فصل و یادداشت‌ها',"go('lesson',"+q.s+","+q.b+")"))+
+ '<section class="split '+(study?'studyGuide':'financeGuide')+'"><article class="card pad unitBody"><details class="miniGuide"><summary>فهرست این درسنامه</summary>'+toc+'</details>'+
+ parts.map((part,n)=>'<section id="guide'+n+'"><h2><span>'+fa(n+1)+'</span>'+titles[n]+'</h2>'+part+'</section>').join('')+
+ (study?past:'')+'</article><aside class="card pad"><div class="guideNav"><h3>مسیر مطالعه</h3>'+toc+'</div><h3>سؤال‌های این مبحث</h3><div class="unitQuestions">'+qs.map(z=>ch(fa(z.y)+' · '+fa(z.n),"go('practice','"+z.id+"')",'chip')).join('')+'</div>'+(study?'':past)+'</aside></section>';
 }

@@ -229,3 +229,46 @@ body[data-page=test] .option::after{content:none}
  .choices .option{flex:1 0 40%}
  .flex>*{max-width:100%}
 }
+
+:is(.financeGuide,.studyGuide){--c:var(--accent);align-items:start}
+:is(.financeGuide,.studyGuide) .unitBody{min-width:0;padding:clamp(14px,3vw,40px);line-height:2.18;font-size:clamp(15px,1.35vw,17px)}
+:is(.financeGuide,.studyGuide) .unitBody section{scroll-margin-top:104px}
+:is(.financeGuide,.studyGuide) section+section{border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
+:is(.financeGuide,.studyGuide) h2{font-size:1.16em;display:flex;gap:10px;align-items:center;margin:0 0 18px}
+:is(.financeGuide,.studyGuide) h2 span{background:var(--accent);color:var(--card);border-radius:12px;display:inline-grid;place-items:center;min-width:36px;line-height:36px}
+:is(.financeGuide,.studyGuide) h3{color:var(--green);font-size:1.05em;margin:24px 0 10px}
+:is(.financeGuide,.studyGuide) p{margin:10px 0;color:var(--ink);line-height:inherit}
+:is(.financeGuide,.studyGuide) aside{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto}
+:is(.financeGuide,.studyGuide) aside h3:first-child{margin-top:0}
+:is(.financeGuide,.studyGuide) .guideLink{width:100%;text-align:right;justify-content:start;padding:6px 10px;color:var(--ink);border-radius:10px;transition:background .18s}
+:is(.financeGuide,.studyGuide) .guideLink:hover,:is(.financeGuide,.studyGuide) .guideLink:focus-visible{background:var(--soft);color:var(--accent)}
+:is(.financeGuide,.studyGuide) .unitQuestions{max-height:none;overflow:visible}
+:is(.financeGuide,.studyGuide) figure{margin:24px auto 0;max-width:600px}
+:is(.financeGuide,.studyGuide) img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+:is(.financeGuide,.studyGuide) figcaption{font-size:.88em;color:var(--muted);margin-top:8px}
+:is(.financeGuide,.studyGuide) .relation,:is(.financeGuide,.studyGuide) .snare,:is(.financeGuide,.studyGuide) #guide5{margin:16px 0;padding:16px;border-radius:16px;background:var(--soft)}
+:is(.financeGuide,.studyGuide) .relation>div{color:var(--accent);font:600 1.06em/1.9 Arial,sans-serif;overflow-wrap:anywhere;white-space:normal;text-align:center;unicode-bidi:isolate}
+:is(.financeGuide,.studyGuide) .snare{background:var(--bg);border-inline-start:4px solid #d5a039}
+:is(.financeGuide,.studyGuide) #guide5{border:1px solid var(--green);background:var(--bg)}
+:is(.financeGuide,.studyGuide) #guide5 h2 span{background:var(--green)}
+:is(.financeGuide,.studyGuide) .recall{margin:12px 0}
+:is(.financeGuide,.studyGuide) summary{cursor:pointer}
+:is(.financeGuide,.studyGuide) ul{padding-inline-start:22px}
+:is(.financeGuide,.studyGuide) .miniGuide{display:none}
+@media(max-width:790px){:is(.financeGuide,.studyGuide) aside{position:static;max-height:none}:is(.financeGuide,.studyGuide) .guideNav{display:none}:is(.financeGuide,.studyGuide) .miniGuide{display:block;background:var(--soft);color:var(--accent);padding:10px;border-radius:12px;margin-bottom:20px}:is(.financeGuide,.studyGuide) .relation{padding:10px}:is(.financeGuide,.studyGuide) .relation>div{font-size:15px}:is(.financeGuide,.studyGuide) .unitQuestions{max-height:44vh;overflow:auto}}
+:is(.financeGuide,.studyGuide) .oldDeck{margin-top:15px;color:var(--green)}:is(.financeGuide,.studyGuide) .oldDeck .recall{color:var(--ink)}:is(.financeGuide,.studyGuide) .relation sub{font-size:.76em}
+
+.studyGuide .unitBody{overflow-wrap:anywhere}
+.studyGuide .sample{font:1.02em/1.85 Arial,sans-serif;background:var(--soft);border-radius:12px;padding:12px 16px;text-align:left}
+.studyGuide .compareBox{padding:0;overflow:hidden;border:1px solid var(--line)}
+.studyGuide table{width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.9;font-size:.92em}
+.studyGuide :is(th,td){padding:10px 8px;text-align:start;border-bottom:1px solid var(--line);white-space:normal;vertical-align:top}
+.studyGuide thead{background:#6041d8;color:white}
+.studyGuide tbody th{color:var(--green)}
+.studyGuide tbody tr:nth-child(odd){background:var(--card)}
+.studyGuide th:first-child{width:31%}
+.studyGuide th:nth-child(2){width:28%}
+.studyGuide .selfCheck{margin:12px 0;background:var(--soft);padding:8px 16px;border-radius:14px}
+.studyGuide .selfCheck[open] summary{color:var(--green)}
+@media(prefers-reduced-motion:no-preference){.selfCheck[open] p{animation:cardIn 220ms var(--glide)}}
+@media(max-width:440px){.studyGuide :is(th,td){padding:8px 5px;font-size:13px}}

@@ -37,8 +37,10 @@ with sync_playwright() as pw:
  print('PASS incomplete intro reload and explicit skip, امار 220/220 math items, آأإئؤ, −۳۳٫۳۳٪')
  p.fill('#search','');p.select_option('#type','disputed')
  notes=json.loads((root/'data/notes.json').read_text())
- assert len(notes)==27 and set(run("pool.map(q=>q.id)"))==set(notes)
- for i in range(27):
+ assert len(notes)==29 and set(run("pool.map(q=>q.id)"))==set(notes)
+ assert all('کلید مشکوک' in notes[qid] for qid in ('1405-158','1405-162'))
+ assert run('NOTES')==notes
+ for i in range(len(notes)):
   qid=run("i=>{move(i);return pool[idx].id}",i)
   assert not p.locator('.dispute,.solution').count()
   assert notes[qid] not in p.inner_text('main')
@@ -70,10 +72,10 @@ with sync_playwright() as pw:
  print('PASS two real tabs, answer and note then theme, active exam and response preserved with storage listener detached on stale tab')
  run("finish()");p.wait_for_function("page==='result'")
  run("go('answers',u.history[0].id)");p.wait_for_function("page==='answers'")
- for i in range(27):
+ for i in range(len(notes)):
   qid=run("i=>{move(i);return pool[idx].id}",i)
   assert notes[qid] in p.inner_text('.solution .dispute')
- print('PASS exact dispute filter, 27/27 hidden before reveal, matching text in 27/27 solutions and 27/27 graded exam reviews')
+ print('PASS exact dispute filter, 29/29 hidden before reveal, matching text in 29/29 solutions and 29/29 graded exam reviews')
  p.goto(url+'#stats');p.wait_for_selector('.removeExam')
  backup=run("JSON.parse(localStorage.getItem(key))")
  for k in ['focus','resume','unit']:backup.pop(k,None)
@@ -94,7 +96,7 @@ with sync_playwright() as pw:
   assert run("localStorage.getItem(key)")==before
   p.once('dialog',lambda d:d.accept());p.locator(selector).first.click()
   p.reload();assert run(check)
-  if selector=='.removeExam':assert run("Object.keys(u.ans).length===27&&!!u.notes['1400-1']")
+  if selector=='.removeExam':assert run("Object.keys(u.ans).length===29&&!!u.notes['1400-1']")
  print('PASS v2 legacy backup with exam, duplicate IDs and invalid end rejected, cancel/confirm history deletion and progress reset')
  run("localStorage.setItem(key,'{bad')");p.reload()
  assert run("!$('#storageWarning').hidden&&localStorage.getItem('taraz-corrupt-backup')==='{bad'&&localStorage.getItem(key)==='{bad'")

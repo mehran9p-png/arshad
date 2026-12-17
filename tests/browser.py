@@ -173,8 +173,39 @@ with sync_playwright() as pw:
   if width==1366:
    for i in range(len(topics)):
     route('unit/'+str(i))
-    assert p.locator('.recall').count()==3
+    p.wait_for_function("i=>u.unit===i",arg=i)
+    subject=run("i=>Q.find(q=>q.lessonId===i).s",i)
+    expanded=subject in (5,6)
+    legacy='.oldDeck .recall' if expanded else '.unitBody .recall'
+    assert p.locator(legacy).count()==3
+    assert run("""([sel,i])=>[...document.querySelectorAll(sel)].every((el,j)=>{
+     const [front,back]=Lessons[lessonNames[i]].cards[j]
+     return !el.open && el.querySelector('summary').textContent===front && el.querySelector('p').textContent===back
+    })""",[legacy,i])
+    if expanded:
+     expected=['این مبحث چه می‌گوید','مفاهیم اصلی','فرمول‌ها و روابط','مثال حل‌شده','دام‌های کنکوری','جملات کلیدی','خودت را بسنج','برای مطالعهٔ بیشتر']
+     assert p.locator('.financeGuide h2').evaluate_all('els=>els.map(e=>e.lastChild.textContent)')==expected
+     assert p.locator('#guide3 h3').count()>=2 and p.locator('#guide2 .relation').count()>0
+     assert p.locator('#guide7 li').count()==(4 if subject==6 else 3)
+     assert p.locator('#guide4 .snare').count()>=2
+     assert p.locator('#guide6 button').count()==1
+     quiz=p.locator('#guide6 .recall')
+     assert 3<=quiz.count()<=5 and p.locator('.recall').count()==quiz.count()+3
+     for j in range(quiz.count()):
+      qa=quiz.nth(j)
+      answer=qa.locator('p')
+      assert not answer.is_visible() and answer.text_content().strip()
+      qa.locator('summary').click()
+      assert answer.is_visible()
+      qa.locator('summary').click()
+      assert not answer.is_visible()
+     assert run("""async()=>{let im=document.querySelector('#guide0 img');await im.decode();return im.naturalWidth>0&&im.alt.length>10}""")
+     assert run("""i=>{const ids=Q.filter(q=>q.lessonId===i).map(q=>q.id)
+      return [...document.querySelectorAll('.unitQuestions button')].every((b,j)=>b.getAttribute('onclick')==="go('practice','"+ids[j]+"')")}""",i)
+    else:
+     assert p.locator('.recall').count()==3 and not p.locator('.financeGuide').count()
     assert run("document.querySelectorAll('.unitQuestions button').length===freq.get(lessonNames["+str(i)+"])")
+   print('PASS all 49 units, 147 original cards, 14 extended lessons with separate interactive quizzes and bank links')
   route('unit/48')
   p.locator('.unitQuestions button').first.click();p.wait_for_function("page==='practice'")
   run('pick(0)')
